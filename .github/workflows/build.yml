@@ -10,9 +10,20 @@ jobs:
         with:
           java-version: '17'
           distribution: 'microsoft'
-      - run: chmod +x ./gradlew
-      - run: ./gradlew build
+      - name: Build
+        run: |
+          G=$(find . -name gradlew -not -path './.git/*' | head -n 1)
+          if [ -z "$G" ]; then
+            echo "gradlew not found. Files:"
+            find . -not -path './.git/*' | head -n 60
+            exit 1
+          fi
+          cd "$(dirname "$G")"
+          chmod +x ./gradlew
+          ./gradlew build
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp build/libs/*.jar "$GITHUB_WORKSPACE/out/"
       - uses: actions/upload-artifact@v4
         with:
           name: Artifacts
-          path: build/libs/
+          path: out/
