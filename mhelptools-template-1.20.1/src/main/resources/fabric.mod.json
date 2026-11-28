@@ -16,10 +16,10 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.mhelptools.Mhelptools"
+			"com.mhelptools.MHelpTools"
 		],
 		"client": [
-			"com.mhelptools.client.MhelptoolsClient"
+			"com.mhelptools.MHelpToolsClient"
 		]
 	},
 	"mixins": [
